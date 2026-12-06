@@ -41,7 +41,7 @@ var OFFICER_CODE='OFFICER11';
 /* Live sharing for everyone: paste your Firebase Realtime Database address between the quotes,
    for example 'https://my-class-default-rtdb.asia-southeast1.firebasedatabase.app'
    Leave it empty and the site only saves on each person's own device. */
-var FIREBASE_URL='';
+var FIREBASE_URL='https://entrep---website-default-rtdb.asia-southeast1.firebasedatabase.app/';
 var PARTY_START=new Date(2026,11,16,0,0,0);   // countdown target: start of Dec 16, 2026 (local time)
 var PARTY_END=new Date(2026,11,17,0,0,0);
 var SCHEDULE=[
