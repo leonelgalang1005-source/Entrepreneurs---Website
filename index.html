@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Grade 11 Entrepreneurs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top">Entrepreneurs 11</a>
+  <span class="pill ok" id="live" hidden>Live</span>
+  <button class="btn sm primary" id="loginBtn" type="button">Log in</button>
+  <button class="btn sm" id="snowBtn" type="button" aria-pressed="true">Snow: on</button>
+  <nav class="links" aria-label="Sections">
+    <a href="#schedule">Schedule</a><a href="#wishlist">Wishlist</a><a href="#gallery">Gallery</a><a href="#birthdays">Birthdays</a><a href="#messages">Messages</a><a href="#chat">Chat<span class="badge" id="chatBadge" hidden></span></a><a href="#school">School</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="orn-row" aria-hidden="true"><span class="orn o1"></span><span class="orn o2"></span><span class="orn o3"></span></div><div class="wrap">
+  <div class="eyebrow">Grade 11 section</div>
+  <h1>Entrepreneurs</h1>
+  <p class="lede">Our corner of the internet: the Christmas party countdown, our photos, wishlists, birthdays, and everything we need for school.</p>
+  <p class="hero-actions"><button class="btn primary" id="partyBtn" type="button">Pop confetti</button></p>
+  <div class="ticket" id="ticket" data-state="before">
+    <div class="stub">
+      <span class="k">Admit everyone</span>
+      <strong>Christmas Party</strong>
+      <span class="d">December 16, 2026</span>
+      <span class="k">Grade 11 · Entrepreneurs</span>
+    </div>
+    <div class="count" role="timer" aria-label="Countdown to the Christmas party">
+      <div class="units" id="units">
+        <div class="unit"><b id="cd-d">00</b><span>Days</span></div>
+        <div class="unit"><b id="cd-h">00</b><span>Hours</span></div>
+        <div class="unit"><b id="cd-m">00</b><span>Min</span></div>
+        <div class="unit"><b id="cd-s">00</b><span>Sec</span></div>
+      </div>
+      <p class="msg" id="cdMsg" hidden></p>
+    </div>
+  </div>
+</div></section>
+
+<div class="ribbon" aria-hidden="true"><div class="track"><div class="grp"><span>Merry Christmas ✦ Grade 11 Entrepreneurs ✦ December 16 ✦</span><span>Merry Christmas ✦ Grade 11 Entrepreneurs ✦ December 16 ✦</span><span>Merry Christmas ✦ Grade 11 Entrepreneurs ✦ December 16 ✦</span><span>Merry Christmas ✦ Grade 11 Entrepreneurs ✦ December 16 ✦</span><span>Merry Christmas ✦ Grade 11 Entrepreneurs ✦ December 16 ✦</span></div><div class="grp"><span>Merry Christmas ✦ Grade 11 Entrepreneurs ✦ December 16 ✦</span><span>Merry Christmas ✦ Grade 11 Entrepreneurs ✦ December 16 ✦</span><span>Merry Christmas ✦ Grade 11 Entrepreneurs ✦ December 16 ✦</span><span>Merry Christmas ✦ Grade 11 Entrepreneurs ✦ December 16 ✦</span><span>Merry Christmas ✦ Grade 11 Entrepreneurs ✦ December 16 ✦</span></div></div></div>
+
+<div class="wrap"><p class="banner" id="banner" hidden></p></div>
+
+<section class="sec" id="schedule"><div class="wrap">
+  <h2>Party schedule</h2>
+  <p class="sub">The plan for December 16. On the day, the current activity lights up.</p>
+  <p class="draft">Draft: these times are placeholders until the officers confirm them.</p>
+  <ol class="tl" id="tl"></ol>
+</div></section>
+
+<section class="sec" id="wishlist"><div class="wrap">
+  <h2>Wishlist</h2>
+  <p class="sub">Add what you would like for the gift exchange, so whoever picks your name has an idea.</p>
+  <div class="w" id="wishForm"></div>
+  <div class="wish-grid" id="wishGrid"></div>
+</div></section>
+
+<section class="sec" id="gallery"><div class="wrap">
+  <h2>Photo gallery</h2>
+  <p class="sub">Tap a photo to open it, react to your favorites, or play the throwback slideshow.</p>
+  <div class="tabs" id="albumTabs" role="tablist" aria-label="Albums"></div>
+  <div class="gbar">
+    <button class="btn primary w" id="addBtn" type="button">Add photos</button>
+    <button class="btn" id="playBtn" type="button">Play throwback</button>
+  </div>
+  <p class="empty" id="upNote" hidden></p>
+  <form class="form w" id="upForm" hidden>
+    <div class="field wide"><label for="upFiles">Photos</label><input id="upFiles" type="file" accept="image/*" multiple required></div>
+    <div class="field"><label for="upAlbum">Album</label><select id="upAlbum"></select></div>
+    <div class="field"><label for="upCap">Caption (optional)</label><input id="upCap" maxlength="90"></div>
+    <div class="field"><label for="upName">Your name</label><input id="upName" maxlength="40"></div>
+    <button class="btn primary" id="upGo" type="submit">Upload</button>
+    <span class="muted" id="upStat" role="status"></span>
+  </form>
+  <div class="gallery" id="gGrid"></div>
+</div></section>
+
+<section class="sec" id="birthdays"><div class="wrap">
+  <h2>Birthdays</h2>
+  <p class="sub">We only keep the month and day, never the year.</p>
+  <div class="w" id="bdayForm"></div>
+  <div id="bdayNext"></div>
+  <ul class="rows" id="bdayList"></ul>
+</div></section>
+
+<section class="sec" id="messages"><div class="wrap">
+  <h2>Message wall</h2>
+  <p class="sub">Leave a note for the section: Christmas wishes, thank-yous, inside jokes.</p>
+  <div class="w" id="noteForm"></div>
+  <div class="wall" id="wall"></div>
+</div></section>
+
+<section class="sec" id="chat"><div class="wrap">
+  <h2>Live chat</h2>
+  <p class="sub">Talk with the whole section. New messages appear right away on everyone's screen.</p>
+  <div class="chat">
+    <div id="chatLog" role="log" aria-live="polite" aria-label="Chat messages"></div>
+    <div id="chatForm"></div>
+  </div>
+</div></section>
+
+<section class="sec" id="school"><div class="wrap">
+  <h2>School</h2>
+  <p class="sub">Announcements, deadlines, the calendar, our timetable, and study links.</p>
+  <div class="tabs" id="schoolTabs" role="tablist" aria-label="School"></div>
+
+  <div class="panel" id="pn-0">
+    <div id="annForm"></div>
+    <div id="annList"></div>
+  </div>
+  <div class="panel" id="pn-1" hidden>
+    <div id="deadForm"></div>
+    <div id="deadList"></div>
+  </div>
+  <div class="panel" id="pn-2" hidden>
+    <div class="calbar">
+      <h3 id="calTitle"></h3>
+      <button class="btn sm" id="calPrev" type="button" aria-label="Previous month">Prev</button>
+      <button class="btn sm" id="calToday" type="button">Today</button>
+      <button class="btn sm" id="calNext" type="button" aria-label="Next month">Next</button>
+    </div>
+    <div class="cal" id="calGrid"></div>
+    <div class="legend">
+      <span><i class="dot party"></i>Party</span><span><i class="dot holiday"></i>Holiday</span><span><i class="dot deadline"></i>Deadline</span><span><i class="dot bday"></i>Birthday</span><span><i class="dot event"></i>Event</span>
+    </div>
+    <h3>This month</h3>
+    <ul class="rows" id="calList"></ul>
+    <div id="calForm" style="margin-top:18px"></div>
+  </div>
+  <div class="panel" id="pn-3" hidden>
+    <p class="draft" style="margin-top:0">Sample timetable. Replace it with our real one once the officers send it.</p>
+    <div class="scroll"><table id="tt"></table></div>
+  </div>
+  <div class="panel" id="pn-4" hidden>
+    <div id="resForm"></div>
+    <div id="resList"></div>
+  </div>
+  <p class="muted" id="adminNote" hidden style="margin-top:18px">Only class officers can add announcements, deadlines, events and links.</p>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">Grade 11 Entrepreneurs. Everything posted here is visible to everyone who has this page's link.</div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <div class="top"><span class="meta" id="lbCount"></span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="lbtn" id="lbPlay" type="button">Play</button><button class="lbtn" id="lbClose" type="button">Close</button></div></div>
+  <div class="stage" id="lbStage">
+    <img id="lbImg" alt="">
+    <button class="lbtn arrow l" id="lbPrev" type="button" aria-label="Previous photo">Prev</button>
+    <button class="lbtn arrow r" id="lbNext" type="button" aria-label="Next photo">Next</button>
+  </div>
+  <div class="bot">
+    <div><div class="cap" id="lbCap"></div><div class="meta" id="lbMeta"></div></div>
+    <div class="rx" id="lbRx"></div>
+    <button class="lbtn" id="lbDel" type="button" hidden>Remove photo</button>
+  </div>
+</div>
+<div class="modal" id="login" role="dialog" aria-modal="true" aria-labelledby="loginT" hidden>
+  <form class="card" id="loginForm" autocomplete="off">
+    <h2 id="loginT">Log in</h2>
+    <p>Pick a nickname and enter the class code from your class officers.</p>
+    <p id="loginWhy"></p>
+    <div class="field"><label for="loginNick">Nickname</label><input id="loginNick" maxlength="30" required></div>
+    <div class="field"><label for="loginCode">Class code</label><input id="loginCode" type="password" maxlength="40" required></div>
+    <div class="field"><label for="loginOfficer">Officer code (optional)</label><input id="loginOfficer" type="password" maxlength="40"></div>
+    <p class="err" id="loginErr" role="alert"></p>
+    <div class="row"><button class="btn primary" type="submit">Log in</button><button class="btn" id="loginCancel" type="button">Cancel</button></div>
+  </form>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="script.js"></script>
+</body>
+</html>
